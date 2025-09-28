@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "Issues Gateway API",
+    "_postman_id": "2c9f1d11-f1cb-44db-a4e6-5592de61a580",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/healthz"
+      }
+    },
+    {
+      "name": "Create Issue",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"From Postman\", \"body\": \"Created via Postman\", \"labels\": [\"bug\"]}"
+        },
+        "url": "{{baseUrl}}/issues"
+      }
+    },
+    {
+      "name": "List Issues",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/issues?state=open&per_page=5&page=1"
+      }
+    },
+    {
+      "name": "Get Issue",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/issues/1"
+      }
+    },
+    {
+      "name": "Update Issue",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"state\": \"closed\"}"
+        },
+        "url": "{{baseUrl}}/issues/1"
+      }
+    },
+    {
+      "name": "Create Comment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"body\": \"Nice work!\"}"
+        },
+        "url": "{{baseUrl}}/issues/1/comments"
+      }
+    },
+    {
+      "name": "Get Events",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/events?limit=20"
+      }
+    }
+  ]
+}
