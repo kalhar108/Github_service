@@ -11,7 +11,8 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env  # fill values
 make run
-# http://localhost:${PORT:-8080}
+# http://localhost:8080/docs
+# http://localhost:8080/healthz
 ```
 
 ## Docker
